@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <header class="header">
+    <button class="burger" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="true">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="name" href="#/">Pulse</a>
+    <nav class="crumb" id="crumb" aria-label="Breadcrumb">Home</nav>
+    <div class="spacer"></div>
+    <div class="header-icons">
+      <button id="search-trigger" aria-label="Search (Ctrl+K)" title="Search — Ctrl+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button id="notif-trigger" aria-label="Notifications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+      </button>
+      <button id="avatar-trigger" aria-label="Account" aria-haspopup="menu" aria-expanded="false">
+        <span class="avatar-sq">A</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="body-row">
+    <nav class="sidenav" id="sidenav" aria-label="Main"></nav>
+    <div class="outlet" id="outlet"></div>
+  </div>
+
+</div>
+
+<!-- collapsed-rail tooltip -->
+<div class="nav-tooltip" id="nav-tooltip" role="tooltip" hidden></div>
+
+<!-- command palette -->
+<div class="cp-backdrop" id="cp-backdrop" hidden>
+  <div class="cp-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cp-input-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="cp-input" placeholder="Search views, dashboards, investigations…" autocomplete="off" spellcheck="false">
+      <kbd class="cp-esc">ESC</kbd>
+    </div>
+    <div class="cp-results" id="cp-results"></div>
+    <div class="cp-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<!-- profile menu -->
+<div class="pm-backdrop" id="pm-backdrop" hidden>
+  <div class="pm-menu" id="pm-menu" role="menu" aria-label="Account">
+    <div class="pm-head">
+      <span class="avatar-sq lg">A</span>
+      <div class="pm-id">
+        <div class="pm-name">Aisha Al-Otaibi</div>
+        <div class="pm-mail">ops.analyst@pulse.io</div>
+      </div>
+    </div>
+    <div class="pm-row">
+      <span class="pm-row-label">Theme</span>
+      <div class="pm-theme">
+        <span class="pm-theme-label" id="pm-theme-label">Light</span>
+        <button class="toggle" id="theme-toggle" role="switch" aria-checked="false" aria-label="Dark mode"></button>
+      </div>
+    </div>
+    <button class="pm-item" id="pm-logout" role="menuitem">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      Log out
+    </button>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<script src="js/util.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/fixtures.js"></script>
+<script src="js/state.js"></script>
+<script src="js/router.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/palette.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/chat.js"></script>
+<script src="js/pages/dashboards.js"></script>
+<script src="js/pages/dashboard-detail.js"></script>
+<script src="js/pages/investigations.js"></script>
+<script src="js/pages/context-layer.js"></script>
+<script src="js/pages/data-quality.js"></script>
+<script src="js/pages/search-results.js"></script>
+<script src="js/pages/heatmap.js"></script>
+<script src="js/pages/analytics.js"></script>
+<script src="js/pages/asset-tracking.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
